@@ -98,10 +98,15 @@ FULL PAGE PLUGIN STYLES
 html, body {
     margin: 0;
     padding: 0;
-    overflow:hidden;
+    /* fullPage locks scrolling when it starts. Keep native scrolling as a fallback. */
+    overflow-x: hidden;
 
     /*Avoid flicker on slides transitions for mobile phones #336 */
     -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+#fullpage > .section:not(.fp-section) {
+    position: relative;
+    min-height: 100vh;
 }
 #superContainer {
     height: 100%;
